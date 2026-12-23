@@ -9,7 +9,7 @@ export function run(text) {
     name = name.toLowerCase().replace(/(^|\s)\p{L}/gu, (c) => c.toUpperCase());
     phone = phone.replace(/\D/g, '').replace(/^84/, '0');
     email = email.toLowerCase();
-    const key = phone || email || `row ${i}`, old = kept.get(key);
+    const key = (/^0\d{9}$/.test(phone) && phone) || email || `row ${i}`, old = kept.get(key); // a phone number with missing digits must not merge two people
     if (!old) kept.set(key, [name, phone, email]);
     else if (!old[2]) old[2] = email; // a duplicate can still fill a gap
   });
