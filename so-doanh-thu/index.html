@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Tính doanh thu năm từ file đơn hàng</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;img-src 'self' data:;connect-src 'self';base-uri 'none';form-action 'none'">
+<meta name="description" content="Thả file đơn hàng Excel hoặc CSV, xem doanh thu từng tháng và cả năm, tải sổ doanh thu mẫu S1a-HKD. Miễn phí, file không rời khỏi máy của bạn.">
+<meta property="og:type" content="website"><meta property="og:title" content="Tính doanh thu năm từ file đơn hàng">
+<meta property="og:description" content="Miễn phí. File được đọc ngay trong trình duyệt của bạn, không gửi đi đâu.">
+<meta property="og:url" content="https://nguyenduclong99.github.io/so-doanh-thu/"><meta property="og:image" content="https://nguyenduclong99.github.io/so-doanh-thu/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://nguyenduclong99.github.io/so-doanh-thu/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231f6f5c'/%3E%3Cpath d='M7 10h18M7 16h18M7 22h10' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<main>
+<h1>Năm nay shop bán được bao nhiêu?</h1>
+<p class="lead">Thả file đơn hàng vào đây. Trang cộng doanh thu từng tháng, tách đơn hủy và chỉ ra dòng cần xem lại. File được đọc ngay trên máy của bạn, không gửi đi đâu.</p>
+
+<section class="tool" aria-label="Công cụ tính doanh thu">
+<label class="drop" id="drop"><input type="file" id="file" accept=".xlsx,.xlsm,.csv,.tsv"><b>Chọn file đơn hàng</b><span>hoặc kéo thả vào khung này. Nhận .xlsx và .csv</span></label>
+<div class="opts"><label>Kỳ tính <select id="period"><option value="2026">Năm 2026</option><option value="Q4/2026">Quý 4/2026</option><option value="Q3/2026">Quý 3/2026</option><option value="Q2/2026">Quý 2/2026</option><option value="Q1/2026">Quý 1/2026</option><option value="">Tất cả các ngày</option></select></label>
+<button type="button" class="link" id="sample">Chưa có file? Xem thử với file mẫu</button></div>
+<p id="msg" role="status" hidden></p>
+<div id="result" hidden></div>
+</section>
+
+<section>
+<h2>Vì sao cần số này trước 31/01</h2>
+<p>Hộ kinh doanh bán từ 1 tỷ đồng một năm trở xuống được miễn thuế GTGT và thuế TNCN, nhưng vẫn phải thông báo doanh thu năm 2026 cho cơ quan thuế, chậm nhất ngày 31/01/2027. Ngày đó là Chủ nhật nên hạn tính tới thứ Hai 01/02/2027.</p>
+<p>Theo Nghị định 68/2026, sửa bởi Nghị định 141/2026. Trường hợp của bạn khác, ví dụ mới mở trong năm, thì hỏi cơ quan thuế quản lý.</p>
+</section>
+
+<section>
+<h2>Chưa có file đơn hàng?</h2>
+<p>Dùng sổ này: mỗi ngày bán ghi một dòng, sổ tự cộng từng tháng và cả năm. Mẫu S1a-HKD theo Thông tư 152/2025.</p>
+<p><a class="btn ghost" href="So-doanh-thu-S1a-tu-cong.xlsx" download>Tải sổ doanh thu miễn phí</a></p>
+</section>
+
+<section class="help">
+<h2>Đơn nằm nhiều nơi, hoặc file quá rối?</h2>
+<p>Gửi mình 20 dòng, mình làm thử miễn phí. Cả năm một nguồn đơn, tới 1.000 dòng: <b>299.000đ</b>, giao trong 1 ngày. Gộp tới 3 nguồn, tới 5.000 dòng: <b>450.000đ</b>. Mình làm phần số liệu, không tư vấn thuế và không nộp hồ sơ thay.</p>
+<p id="contact"></p>
+</section>
+<footer>Kết quả chỉ sắp xếp số liệu trong file của bạn. Kiểm tra lại trước khi dùng để kê khai.</footer>
+</main>
+<script src="js/exceljs.min.js" defer></script><script type="module" src="app.js"></script>
+</body></html>
