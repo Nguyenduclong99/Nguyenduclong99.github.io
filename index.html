@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Andrew Nguyen</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Spreadsheet cleanup, website data to tables, monthly reports, small scripts and Vietnamese-English translation. Try three working demos.">
+<meta property="og:type" content="website"><meta property="og:title" content="Messy data in, a file you can use out">
+<meta property="og:description" content="Spreadsheet cleanup, web data, reports and small scripts by Andrew Nguyen. Try three working demos.">
+<meta property="og:url" content="https://nguyenduclong99.github.io/"><meta property="og:image" content="https://nguyenduclong99.github.io/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://nguyenduclong99.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1f4b'/%3E%3Cpath d='M7 9h18M7 16h18M7 23h9' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M20 23h5' stroke='%23ff5c93' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#070f26);--ink:light-dark(#0c1630,#eaf0ff);--quiet:light-dark(#4a5878,#a9b7d9);--soft:light-dark(#eef2fb,#0e1a3a);--line:light-dark(#c8d2e8,#2b3b69);--hot:light-dark(#c90d52,#ff7ba8);--navy:#0b1f4b}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,60px);font-weight:800;letter-spacing:-.02em}h2{font-size:clamp(29px,3.6vw,42px);font-weight:800;letter-spacing:-.015em;max-width:22ch}h3{font-size:21px;font-weight:700}
+p{margin:.7em 0;max-width:64ch}a{color:inherit;text-underline-offset:3px}
+.navy{background:var(--navy);color:#fff}.soft{background:var(--soft)}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;border-bottom:1px solid #2b417a;padding:0 max(5vw,16px)}
+header .in{display:flex;align-items:center;gap:26px;min-height:64px}
+header a{text-decoration:none;white-space:nowrap;padding:10px 0}header a:hover{text-decoration:underline}.name{font:700 19px "Red Hat Display",system-ui,sans-serif;margin-right:auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:0;border-radius:6px;background:#d40f58;color:#fff;font:600 17px "Red Hat Text",system-ui,sans-serif;text-decoration:none;cursor:pointer}.btn:hover{background:#b30b49;text-decoration:none}
+header .btn{min-height:44px;padding:0 16px;font-size:16px}.ghost{background:none;box-shadow:inset 0 0 0 2px #8ea4dc}.ghost:hover{background:#1b3470}
+:focus-visible{outline:3px solid #ff7ba8;outline-offset:3px}
+.hero{padding-top:clamp(36px,5vw,72px);overflow:clip}.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero p{font-size:19px;color:#d3def8}.acts{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}
+.stage{position:relative;padding-bottom:26px}
+.sheet{font:15px/1.5 "Red Hat Mono",ui-monospace,Consolas,monospace;border-radius:6px;overflow:hidden}
+.raw{background:#dfe6f6;color:#33415f;padding:18px 20px 74px;width:88%;transform:rotate(-2.2deg);white-space:pre;box-shadow:0 18px 40px #03091c66}
+.fix{position:relative;background:#fff;color:#0c1630;margin:-56px 0 0 auto;width:92%;box-shadow:0 22px 50px #03091c8c}
+.fix table{font-size:15px}.fix td,.fix th{padding:9px 14px}.fix th{background:#e8edf9}.fix caption{background:#d40f58;color:#fff;text-align:left;padding:9px 14px;font:600 16px "Red Hat Text",system-ui,sans-serif}
+.facts{display:flex;flex-wrap:wrap;gap:6px 28px;margin:30px 0 0;padding:0;list-style:none;font-size:16px;color:#d3def8}
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:34px}.four>div{border-top:2px solid var(--ink);padding:20px 0 30px}.four p{margin-bottom:0}.quiet{color:var(--quiet)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 22px}.tabs button{min-height:46px;padding:0 18px;font:600 16px "Red Hat Text",system-ui,sans-serif;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}.tabs [aria-selected=true]{background:light-dark(#0b1f4b,#dfe8ff);color:light-dark(#fff,#0b1f4b);border-color:transparent}
+.story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 40px}.story p{margin:.3em 0 0}
+.nums{display:flex;flex-wrap:wrap;gap:10px 44px;margin:26px 0 20px}.nums b{display:block;font:800 40px/1.05 "Red Hat Display",system-ui,sans-serif;color:var(--hot);font-variant-numeric:tabular-nums}
+.demo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.cap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-weight:600}.cap button{min-height:44px;background:none;border:0;color:var(--hot);font:600 16px "Red Hat Text",system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+textarea{display:block;width:100%;height:390px;padding:14px 16px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Mono",ui-monospace,Consolas,monospace;white-space:pre;overflow:auto;resize:vertical}
+.out{height:390px;overflow:auto;border:2px solid var(--line);border-radius:6px;background:var(--bg)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;vertical-align:top}th{font-weight:600}.out th{position:sticky;top:0;background:var(--soft)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.fix td:nth-child(2){white-space:nowrap}.bad{color:var(--hot);font-weight:600}.fix .bad{color:#c90d52}.unread{margin:0;padding:12px;font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:6px 26px}.links a{font-weight:600;padding:8px 0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 56px;margin-top:28px}.pair blockquote{margin:0;font-size:19px}.pair blockquote p{margin:.35em 0 0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 36px;margin:34px 0 0;padding:0;list-style:none}.steps li{border-top:2px solid #6c87cc;padding-top:16px}.steps p{color:#d3def8;margin-bottom:0}
+.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 48px;margin-top:32px}.price b{display:block;font:800 44px/1.1 "Red Hat Display",system-ui,sans-serif}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px 56px}details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600;padding:15px 0}details p{margin:0 0 18px}
+.end .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px;align-items:start}.end p{color:#d3def8}
+.end .brief{white-space:pre-wrap;background:#fff;color:#0c1630;border-radius:6px;padding:20px 22px;margin:0 0 16px;font:16px/1.65 "Red Hat Text",system-ui,sans-serif}
+footer{background:var(--navy);color:#d3def8;padding:22px max(5vw,16px);border-top:1px solid #2b417a;font-size:16px}footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+@media(max-width:900px){.hero .in,.demo,.faq,.end .in{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}header .link{display:none}textarea,.out{height:320px}}
+@media(max-width:640px){.four,.story,.pair,.steps,.price{grid-template-columns:minmax(0,1fr)}.raw,.fix table{font-size:13px}.raw{padding-inline:12px}.fix{width:97%}.fix td,.fix th{padding:8px 7px}.fix table{font-size:12.5px}table{font-size:14px}th,td{padding:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header><div class="in"><a class="name" href="#top">Andrew Nguyen</a><a class="link" href="#services">Services</a><a class="link" href="#demos">Demos</a><a class="link" href="#process">Process</a><a class="link" href="#prices">Prices</a><a class="btn" href="#start">Start a job</a></div></header>
+<main id="top">
+<section class="band navy hero"><div class="in"><div>
+<h1>Messy data&nbsp;in, a&nbsp;file you can use&nbsp;out</h1>
+<p>I clean spreadsheets, turn web pages into tables, and write small scripts for work you repeat every week.</p>
+<div class="acts"><a class="btn" href="#demos">Try the demos</a><a class="btn ghost" href="#start">Start a job</a></div>
+<ul class="facts"><li>Remote from Vietnam, UTC+7</li><li>English and Vietnamese</li><li>From $10 an hour</li></ul></div>
+<div class="stage"><div class="sheet raw" aria-hidden="true">  nguyen VAN an ; +84 900 000 101 ; An@Ex
+Nguyen Van An;0900000101;
+tran thi  binh;0900-000-102;binh@example
+pham thu ha;0900.000.104;
+Pham Thu Ha;+84900000104;HA@example.com</div>
+<div class="sheet fix"><table><caption>5 rows became 3 contacts</caption><thead><tr><th>Name</th><th>Phone</th><th>Email</th></tr></thead><tbody><tr><td>Nguyen Van An</td><td>0900000101</td><td>an@example.com</td></tr><tr><td>Tran Thi Binh</td><td>0900000102</td><td class="bad">binh@example (check)</td></tr><tr><td>Pham Thu Ha</td><td>0900000104</td><td>ha@example.com</td></tr></tbody></table></div></div>
+</div></section>
+
+<section class="band" id="services"><div class="in"><h2>What I can do for you</h2><div class="four">
+<div><h3>Spreadsheet cleanup</h3><p>Duplicates merged; names, dates and phone numbers in one format.</p><p class="quiet">You get: a clean Excel, CSV or Google Sheets file, plus a list of the rows that need your decision.</p></div>
+<div><h3>Web pages to a table</h3><p>Product names, prices or listings from public pages in one file.</p><p class="quiet">You get: one table with the source and date, and missing values marked.</p></div>
+<div><h3>Reports and small scripts</h3><p>One repeated task, such as a monthly sales summary, turned into one script.</p><p class="quiet">You get: the script, its first output, and a short guide to run it yourself.</p></div>
+<div><h3>Vietnamese and English translation</h3><p>Everyday, web and product text in either direction. Not legal or medical documents.</p><p class="quiet">You get: the translation in your file format, with unclear phrases listed as questions.</p></div>
+</div></div></section>
+
+<section class="band soft" id="demos"><div class="in"><h2>Three demos you can test right now</h2>
+<p>Change the input and watch the result. Everything runs in your browser and nothing is uploaded. The data is made up, and these are samples, not past client work.</p>
+<div class="tabs" role="tablist" aria-label="Demos"></div>
+<div id="panel" role="tabpanel"><div class="story"><div><h3>Problem</h3><p id="problem"></p></div><div><h3>Method</h3><p id="method"></p></div><div><h3>Result</h3><p id="result"></p></div></div>
+<div class="nums" id="nums" aria-live="polite"></div>
+<div class="demo"><div><div class="cap"><label for="src">Input, edit it</label><button type="button" id="reset">Reset</button></div><textarea id="src" spellcheck="false"></textarea></div>
+<div><div class="cap"><span>Output</span><button type="button" id="save">Download CSV</button></div><div class="out" tabindex="0" role="region" aria-label="Output table"><table><thead><tr id="cols"></tr></thead><tbody id="rows"></tbody></table><p class="unread bad" id="unread" hidden></p></div></div></div>
+<p class="links"><a id="code">Read the code</a><a id="folder">All files of this demo</a></p></div>
+</div></section>
+
+<section class="band"><div class="in"><h2>Translation sample</h2><div class="pair">
+<blockquote lang="vi"><h3>Tiếng Việt</h3><p>Đèn bàn có ba mức sáng và tự tắt sau hai giờ. Nếu đèn không sáng, hãy kiểm tra dây nguồn trước khi liên hệ với cửa hàng.</p></blockquote>
+<blockquote><h3>English</h3><p>The desk lamp has three brightness levels and switches off after two hours. If it does not light up, check the power cord before contacting the store.</p></blockquote></div></div></section>
+
+<section class="band navy" id="process"><div class="in"><h2>You see a first piece before you agree to the rest</h2><ol class="steps">
+<li><h3>Send a sample</h3><p>A few rows or one page, and what the result should look like.</p></li>
+<li><h3>Check a first piece</h3><p>Usually within 3 days, so you can judge the quality.</p></li>
+<li><h3>Agree the price</h3><p>Fixed or hourly, settled before the full job starts.</p></li>
+<li><h3>Get the files</h3><p>The result, any script, and a list of open questions.</p></li></ol></div></section>
+
+<section class="band" id="prices"><div class="in"><h2>Prices</h2><div class="price">
+<div><b>$10 an hour</b><p>For open-ended or ongoing work. You get the hours with each delivery.</p></div>
+<div><b>From $20 fixed</b><p>For a clear, one-off job. The price is set after I see a sample.</p></div>
+<div><b>Your platform</b><p>If we met on a freelance site, messages and payment stay there.</p></div></div></div></section>
+
+<section class="band soft"><div class="in faq"><h2>Before you ask</h2><div>
+<details open><summary>Do you use AI?</summary><p>Yes, to work faster, and I tell every client so. I check the results before delivery. If your data must not go to an online AI service, say so at the start and I will keep it out.</p></details>
+<details><summary>Do you have past clients to show?</summary><p>Not on this page. That is why the demos run live, their code is open, and you see a first piece of your own job before agreeing to the rest.</p></details>
+<details><summary>Can you collect data from any website?</summary><p>Public pages, when the site allows it. I do not collect private personal data or get around logins.</p></details>
+<details><summary>What happens with rows you are not sure about?</summary><p>I mark them and ask. I do not guess a value and hide it in the file.</p></details></div></div></section>
+
+<section class="band navy end" id="start"><div class="in"><div><h2>Start with a few rows</h2><p>Copy this brief, fill it in, and send it as a reply to the message that brought you here. Attach a small sample with private details removed.</p></div>
+<div><p class="brief" id="brief">What I have:
+What I want to get:
+File format:
+Roughly how many rows or pages:
+Deadline:
+Budget:</p><button class="btn" type="button" id="copy">Copy the brief</button> <span id="said" role="status"></span></div></div></section>
+</main>
+<footer><div class="in"><span>Andrew Nguyen, Vietnam (UTC+7)</span><a href="https://github.com/Nguyenduclong99/Nguyenduclong99.github.io">Source code on GitHub</a></div></footer>
+<script type="module">
+import { run as clean } from './demos/contact-cleanup/clean.js';
+import { run as extract } from './demos/price-table/extract.js';
+import { run as report } from './demos/monthly-report/report.js';
+const repo = 'https://github.com/Nguyenduclong99/Nguyenduclong99.github.io/';
+const demos = [
+  { tab: 'Contact list', dir: 'contact-cleanup', code: 'clean.js', file: 'input.csv', run: clean, problem: 'A contact list with mixed phone formats, random capitals and people entered twice.', method: 'Put every phone number in one format, then use it to find and merge duplicates.', result: 'One row per person. Invalid or missing details are marked for you.' },
+  { tab: 'Web page to table', dir: 'price-table', code: 'extract.js', file: 'input.html', run: extract, problem: 'Prices and stock are on a web page, but you need them in a spreadsheet.', method: 'Read each product block and convert the prices to plain numbers.', result: 'One table, ready to sort. Values the page does not give are marked.' },
+  { tab: 'Monthly report', dir: 'monthly-report', code: 'report.js', file: 'input.csv', run: report, problem: 'Order lines from several people, with three ways of writing dates.', method: 'Read each date format, unify product names, then add up units and revenue.', result: 'Revenue per month and product. Lines that cannot be read are listed.' },
+];
+const $ = (id) => document.getElementById(id), el = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; };
+let now = demos[0], last;
+function draw() {
+  last = now.run($('src').value);
+  const num = (c) => /^(Units|Revenue|Price)/.test(last.columns[c]) ? 'n' : '';
+  $('nums').replaceChildren(...last.stats.map(([n, t]) => { const d = el('div', ''); d.append(el('b', n), t); return d; }));
+  $('cols').replaceChildren(...last.columns.map((c, i) => el('th', c, num(i))));
+  $('rows').replaceChildren(...last.rows.map((r, y) => { const tr = el('tr', ''); tr.append(...r.map((v, x) => last.check[y][x] ? el('td', `${v || 'missing'} (check)`, `bad ${num(x)}`) : el('td', v, num(x)))); return tr; }));
+  $('unread').hidden = !last.unread?.length;
+  $('unread').textContent = last.unread?.length ? `Could not read: ${last.unread.join(' | ')}` : '';
+}
+async function show(d) {
+  now = d;
+  tabs.forEach((b, i) => { b.setAttribute('aria-selected', demos[i] === d); b.tabIndex = demos[i] === d ? 0 : -1; });
+  $('panel').setAttribute('aria-labelledby', `tab-${d.dir}`);
+  for (const k of ['problem', 'method', 'result']) $(k).textContent = d[k];
+  $('code').href = `${repo}blob/main/demos/${d.dir}/${d.code}`; $('folder').href = `${repo}tree/main/demos/${d.dir}`;
+  try { d.text ??= await fetch(`demos/${d.dir}/${d.file}`).then((r) => { if (!r.ok) throw r; return r.text(); }); } catch { d.text = undefined; }
+  if (now !== d) return; // another tab was chosen while loading
+  $('src').value = d.text ?? ''; $('src').placeholder = d.text == null ? 'The sample did not load. Paste your own rows here.' : ''; draw();
+}
+const tabs = demos.map((d) => { const b = el('button', d.tab); b.type = 'button'; b.id = `tab-${d.dir}`; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'panel'); b.onclick = () => show(d); return b; });
+document.querySelector('.tabs').append(...tabs);
+document.querySelector('.tabs').onkeydown = (e) => { const s = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!s) return; const i = (demos.indexOf(now) + s + demos.length) % demos.length; show(demos[i]); tabs[i].focus(); };
+$('src').oninput = draw; $('reset').onclick = () => show(now);
+$('save').onclick = () => {
+  const cell = (v) => { const s = /^[=+\-@]/.test(v) ? `'${v}` : v; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + [last.columns, ...last.rows].map((r) => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv' }));
+  a.download = `${now.dir}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText($('brief').textContent); $('said').textContent = 'Copied'; } catch { getSelection().selectAllChildren($('brief')); $('said').textContent = 'Selected, press Ctrl+C'; } };
+show(now);
+</script></body></html>

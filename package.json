@@ -1,0 +1,1 @@
+{ "name": "portfolio", "private": true, "type": "module", "scripts": { "demos": "node demos/run.js" } }
